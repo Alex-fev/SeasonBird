@@ -12,10 +12,25 @@ public class MovingBackground {
     int texture1X, texture2X;
     int speed = 2;
 
+
+    String currentTexturePath;
+
     public MovingBackground(String pathToTexture) {
         texture1X = 0;
         texture2X = MyGdxGame.SCR_WIDTH;
         texture = new Texture(pathToTexture);
+        this.currentTexturePath = pathToTexture;
+    }
+
+
+    public void setTexture(String pathToTexture) {
+        texture.dispose();
+        texture = new Texture(pathToTexture);
+        this.currentTexturePath = pathToTexture;
+    }
+
+    public String getCurrentTexturePath() {
+        return currentTexturePath;
     }
 
     public void move() {
@@ -38,5 +53,4 @@ public class MovingBackground {
     public void dispose() {
         texture.dispose();
     }
-
 }
